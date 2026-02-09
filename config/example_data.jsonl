@@ -1,0 +1,5 @@
+{"messages": [{"role": "user", "content": "What is 2 + 3?"}], "gt_answer": "5"}
+{"messages": [{"role": "user", "content": "Solve for x: 2x + 4 = 10"}], "gt_answer": "3"}
+{"messages": [{"role": "user", "content": "What is the derivative of x^2?"}], "gt_answer": "2x"}
+{"messages": [{"role": "user", "content": "Calculate the area of a circle with radius 5."}], "gt_answer": "25\\pi"}
+{"messages": [{"role": "user", "content": "What is 7! (7 factorial)?"}], "gt_answer": "5040"}

@@ -1,0 +1,72 @@
+# ============================================================================
+# Distributed GRPO Training - Default Configuration
+# ============================================================================
+# This file documents the default parameters. The training script accepts
+# all parameters as command-line arguments. This file is for reference only.
+# ============================================================================
+
+# --- Model ---
+model: "Qwen/Qwen2.5-7B"
+checkpoint_path: null
+
+# --- Dataset ---
+dataset: "data.jsonl"
+eval_dataset: null
+max_prompt_tokens: 512
+max_new_tokens: 3584  # 4096 - 512
+
+# --- Algorithm ---
+algo: "GRPO"              # Options: GRPO, DAPO, REINFORCE_PPB, RLOO
+learning_rate: 1.0e-6
+kl_coeff: 0.01            # KL divergence penalty (0 for DAPO)
+reward_type: "think_answer_tags"  # Options: think_answer_tags, boxed, code
+
+# --- Distributed Training ---
+num_trainers: 2            # Consumer GPU processes
+num_inferencer: 2          # Producer workers
+num_generations: 8         # Responses per prompt (GRPO group size)
+inference_batch_size: 64
+inference_microbatch_size: 8
+train_batch_size: 32
+train_minibatch_size: 8
+train_microbatch_size: 2
+
+# --- Parallelism ---
+tensor_parallel_size: 1
+pipeline_parallel_size: 1
+zero_stage: 0
+
+# --- Generation ---
+backend: "transformers"    # Options: transformers, vllm
+temperature: 1.0
+top_k: 50                 # 50 for transformers, -1 for vllm
+top_p: 1.0
+
+# --- Checkpointing ---
+save_interval: 100
+save_dir: "./model"
+eval_interval: -1          # -1 to disable evaluation
+eval_save_dir: "./eval"
+rollout_save_dir: "./rollouts"
+
+# --- Advanced ---
+n_behind: 0               # Producer buffer before training starts
+enable_profiling: false
+
+# --- GRPO-Specific Response Format Tags ---
+# Used when reward_type is "think_answer_tags":
+# response_format_tags:
+#   think_start: {text: "<think>", num_occur: 1}
+#   think_end: {text: "</think>", num_occur: 1}
+#   answer_start: {text: "<answer>", num_occur: 1}
+#   answer_end: {text: "</answer>", num_occur: 1}
+
+# --- DAPO-Specific Settings ---
+# When algo is "DAPO", these additional settings are used:
+# filter_range: [0.01, 0.99]
+# dynamic_batching: true
+# clip_eps_low: 0.2
+# clip_eps_high: 0.28
+# skip_threshold: 20.0
+# loss_variation: "token_level"
+# soft_over_length_punishment: true
